@@ -9,7 +9,7 @@ export class SignIn {
 
     req.session = { jwt: response.data.token };
 
-    res.status(StatusCodes.CREATED).json({
+    res.status(StatusCodes.OK).json({
       message: response.data.message,
       user: response.data.user
     });

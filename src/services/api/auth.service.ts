@@ -48,6 +48,12 @@ class AuthService {
     return response;
   }
 
+  public async verifyEmail(token: string): Promise<AxiosResponse> {
+    console.log('------', token);
+    const response: AxiosResponse = await axiosAuthInstance.put('/verify-email', { token });
+    return response;
+  }
+
   public async forgotPassword(email: string): Promise<AxiosResponse> {
     const response: AxiosResponse = await axiosAuthInstance.put('/forgot-password', { email });
     return response;
