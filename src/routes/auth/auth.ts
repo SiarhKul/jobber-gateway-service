@@ -1,4 +1,5 @@
 import { SignUp } from '../../controller/auth/signup';
+import { SignIn } from '../../controller/auth/signin';
 import express, { Router } from 'express';
 
 class AuthRoutes {
@@ -10,6 +11,7 @@ class AuthRoutes {
   //'/api/gateway/v1';
   public routes(): Router {
     this.router.post('/auth/signup', SignUp.prototype.create);
+    this.router.post('/auth/signin', SignIn.prototype.read);
     return this.router;
   }
 }
