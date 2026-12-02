@@ -5,6 +5,7 @@ import { StatusCodes } from 'http-status-codes';
 
 export class SignIn {
   public async read(req: Request, res: Response): Promise<void> {
+    console.log('44444');
     const response: AxiosResponse = await authService.signIn(req.body);
 
     req.session = { jwt: response.data.token };
