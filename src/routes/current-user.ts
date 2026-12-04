@@ -1,6 +1,7 @@
 import express, { Router } from 'express';
 import { CurrentUser } from '../controller/auth/current-user';
 import { authMiddleWare } from '@gateway/services/auth-middleware';
+import { Refresh } from '../controller/auth/refresh-token';
 
 class CurrentUserRoutes {
   private router: Router;
@@ -22,6 +23,11 @@ class CurrentUserRoutes {
       CurrentUser.prototype.resendEmail
     );
 
+    this.router.get(
+      '/auth/refresh-token/:username',
+      authMiddleWare.checkAuthentication,
+      Refresh.prototype.token
+    );
     return this.router;
   }
 }
