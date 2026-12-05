@@ -6,6 +6,7 @@ import { Refresh } from '../controller/auth/refresh-token';
 class CurrentUserRoutes {
   private router: Router;
 
+  //'/api/gateway/v1';
   constructor() {
     this.router = express.Router();
   }

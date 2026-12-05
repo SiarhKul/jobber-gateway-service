@@ -1,5 +1,5 @@
 import { HealthController } from '@gateway/controller/health';
-import express, {  Router } from 'express';
+import express, { Router } from 'express';
 
 class HealthRoutes {
   private router: Router;
@@ -7,7 +7,7 @@ class HealthRoutes {
   constructor() {
     this.router = express.Router();
   }
-
+  //'/api/gateway/v1';
   public routes(): Router {
     this.router.get('/gateway-health', HealthController.prototype.health);
 
