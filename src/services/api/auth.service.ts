@@ -77,7 +77,7 @@ class AuthService {
     type: string
   ): Promise<AxiosResponse> {
     const response: AxiosResponse = await this.axiosService.axios.get(
-      `/search/gigs/${from}/${size}/${type}?${query}`
+      `/search/gig/${from}/${size}/${type}?${query}`
     );
     return response;
   }
