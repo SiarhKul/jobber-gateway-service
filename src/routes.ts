@@ -10,6 +10,7 @@ const BASE_PATH = '/api/gateway/v1';
 export const appRouts = (app: Application) => {
   app.use('', healthRoutes.routes());
   app.use('', searchRoutes.routes());
+
   app.use(BASE_PATH, authRoutes.routes());
   app.use(BASE_PATH, authMiddleWare.verifyUser, currentUserRoutes.routes());
 };

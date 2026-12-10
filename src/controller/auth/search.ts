@@ -15,7 +15,7 @@ export class Search {
     const query = Object.entries(req.query)
       .map(([key, value]) => `${key}=${value}`)
       .join('&');
-
+    console.log('----1', query);
     const response: AxiosResponse = await authService.getGigs(query, from, size, type);
 
     res.status(StatusCodes.OK).json({

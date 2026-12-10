@@ -88,7 +88,7 @@ class AuthService {
   }
 
   public async seed(count: string): Promise<AxiosResponse> {
-    const response: AxiosResponse = await this.axiosService.axios.get(`/seed/${count}`);
+    const response: AxiosResponse = await this.axiosService.axios.put(`/seed/${count}`);
     return response;
   }
 }
