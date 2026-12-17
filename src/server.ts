@@ -19,6 +19,7 @@ import { elasticSearch } from './elasticsearch';
 import { appRouts } from './routes';
 import { axiosAuthInstance } from './services/api/auth.service';
 import { axiosBuyerInstance } from './services/api/buyer.service';
+import { axiosSellerInstance } from './services/api/seller.service';
 
 const SERVER_PORT = 4000;
 const log: Logger = winstonLogger(`${config.ELASTIC_SEARCH_URL}`, 'gatewayServer', 'debug');
@@ -85,6 +86,7 @@ export class GatewayServer {
       if (req.session?.jwt) {
         axiosAuthInstance.defaults.headers['Authorization'] = `Bearer ${req.session.jwt}`;
         axiosBuyerInstance.defaults.headers['Authorization'] = `Bearer ${req.session.jwt}`;
+        axiosSellerInstance.defaults.headers['Authorization'] = `Bearer ${req.session.jwt}`;
       }
       next();
     });
